@@ -1,0 +1,9 @@
+data/
+*.db
+*.db-journal
+backups/
+__pycache__/
+*.pyc
+.env
+*.log
+.DS_Store
