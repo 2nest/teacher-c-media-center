@@ -1,0 +1,20 @@
+[Unit]
+Description=C老师新媒体内容生产与运营管理系统
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/teacher-c-media-center
+EnvironmentFile=/etc/teacher-c-media-center/media-center.env
+LoadCredential=media_roles:/etc/teacher-c-media-center/media_roles.json
+ExecStart=/usr/bin/python3 /opt/teacher-c-media-center/app.py
+Restart=on-failure
+RestartSec=3
+DynamicUser=yes
+StateDirectory=teacher-c-media-center
+ProtectSystem=strict
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

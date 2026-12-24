@@ -1,0 +1,19 @@
+[Unit]
+Description=Teacher C media center WeCom identity worker
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/teacher-c-media-center
+Environment=SITE_ORIGIN=https://example.com
+LoadCredential=app:/etc/teacher-c-media-center/wecom.json
+RuntimeDirectory=tc-media-wecom
+ExecStart=/usr/bin/python3 /opt/teacher-c-media-center/wecom_identity.py
+Restart=on-failure
+RestartSec=3
+ProtectSystem=strict
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

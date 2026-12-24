@@ -1,9 +1,11 @@
 data/
 *.db
-*.db-journal
+*.db-*
 backups/
+.env
+.env.*
+!.env.example
+wecom.json
+media_roles.json
 __pycache__/
 *.pyc
-.env
-*.log
-.DS_Store
